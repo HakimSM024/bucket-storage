@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucket Storage - Cloud Computing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>☁ Bucket Storage</h2>
+      <p class="subtitle">Cloud Storage Management</p>
+
+      <button id="createBucket" class="primary full">
+        + Buat Bucket
+      </button>
+
+      <h4>DAFTAR BUCKET</h4>
+      <div id="bucketList"></div>
+
+      <div class="sidebar-footer">
+        Universitas Storage System
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="currentBucket">Pilih Bucket</h2>
+          <p id="breadcrumb">Cloud Storage / Home</p>
+        </div>
+        <div class="actions">
+          <input id="searchInput" type="search"
+                 placeholder="Cari nama file...">
+          <button id="createFolder" class="secondary">
+            + Folder Baru
+          </button>
+          <button id="uploadButton" class="primary">
+            ↑ Unggah File
+          </button>
+          <button id="deleteBucket" class="danger">
+            Hapus Bucket
+          </button>
+          <input type="file" id="fileInput" hidden multiple>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="storage-info">
+          <div>
+            <span class="info-label">Bucket aktif</span>
+            <strong id="bucketName">Belum dipilih</strong>
+          </div>
+          <div>
+            <span class="info-label">Jumlah file</span>
+            <strong id="fileCount">0</strong>
+          </div>
+        </div>
+
+        <div class="breadcrumb-nav" id="folderPath"></div>
+
+        <div id="dropZone" class="drop-zone">
+          <div class="upload-icon">☁</div>
+          <h3>Upload File ke Cloud Storage</h3>
+          <p>Drag & Drop file ke sini atau gunakan tombol Unggah File</p>
+        </div>
+
+        <div class="file-header">
+          <h3>Folder dan File</h3>
+          <span id="resultInfo">Pilih bucket untuk memulai</span>
+        </div>
+
+        <div id="fileList" class="file-grid">
+          <div class="empty">
+            <div class="empty-icon">📁</div>
+            <h3>Belum ada bucket dipilih</h3>
+            <p>Pilih bucket di sebelah kiri untuk melihat isinya.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Bucket Storage Application | Cloud Computing | 2026
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
